@@ -1,0 +1,285 @@
+.copilot-badge {
+  font-weight: 600;
+}
+
+/*
+ * GitLab badges start with a 16px icon, which sets their text baseline. This invisible,
+ * zero-width placeholder gives our text-only badges the same baseline, and the negative
+ * margin cancels the badge gap so the text stays where it was.
+ */
+.copilot-badge::before {
+  content: "";
+  height: var(--gl-spacing-scale-5, 1rem);
+  margin-right: -0.25rem;
+}
+
+.copilot-approved-by-you {
+  color: #a15c00 !important;
+  background-color: #fff2bd !important;
+  box-shadow: inset 0 0 0 2px #e6a21a;
+}
+
+.copilot-reviewed-by-you {
+  color: #0b5cad !important;
+  background-color: #e9f3fc !important;
+  box-shadow: inset 0 0 0 2px #63a6e9;
+}
+
+.copilot-threads-open {
+  color: #3a383f !important;
+  background-color: #ececef !important;
+  box-shadow: inset 0 0 0 2px #a4a3a8;
+}
+
+.copilot-threads-resolved {
+  color: #1f6a3b !important;
+  background-color: #e6f5ea !important;
+  box-shadow: inset 0 0 0 2px #52b87a;
+}
+
+.copilot-approval-count {
+  color: #c91c00 !important;
+  background-color: #fcf1ef !important;
+  box-shadow: inset 0 0 0 2px #ec5941;
+}
+
+.copilot-answered-icon {
+  color: #d89c00 !important;
+}
+
+.gl-dark .copilot-approved-by-you {
+  color: #ffd978 !important;
+  background-color: #493714 !important;
+  box-shadow: inset 0 0 0 2px #c88916;
+}
+
+.gl-dark .copilot-reviewed-by-you {
+  color: #a8d0f7 !important;
+  background-color: #153554 !important;
+  box-shadow: inset 0 0 0 2px #428fdc;
+}
+
+.gl-dark .copilot-threads-open {
+  color: #ececef !important;
+  background-color: #333238 !important;
+  box-shadow: inset 0 0 0 2px #737278;
+}
+
+.gl-dark .copilot-threads-resolved {
+  color: #b7f0c3 !important;
+  background-color: #173b22 !important;
+  box-shadow: inset 0 0 0 2px #4f9f66;
+}
+
+.gl-dark .copilot-approval-count {
+  color: #fcb5aa !important;
+  background-color: #4f1a12 !important;
+  box-shadow: inset 0 0 0 2px #ec5941;
+}
+
+.gl-dark .copilot-answered-icon {
+  color: #ffcc33 !important;
+}
+
+/* Updates on your comments: red dot in the left margin of a merge request row. */
+[data-testid="issuable-title"]:has(> .copilot-unread-dot) {
+  position: relative;
+}
+
+.copilot-unread-dot,
+.copilot-new-dot,
+.copilot-bell-panel .copilot-bell-unread {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--gl-status-danger-icon-color, #ec5941);
+}
+
+.copilot-unread-dot {
+  position: absolute;
+  top: 6px;
+  left: -12px;
+}
+
+/* Comments that changed since your last visit, inside a merge request. */
+.copilot-new-dot {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.toggle-replies-widget > .copilot-new-dot {
+  margin-left: 2px;
+}
+
+/* Bell next to GitLab's To-Do counter. */
+.copilot-bell .copilot-bell-count {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background-color: var(--gl-status-danger-icon-color, #ec5941);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+
+.copilot-bell .copilot-bell-count[hidden] {
+  display: none;
+}
+
+.copilot-bell-panel {
+  position: fixed;
+  z-index: 1060;
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  max-width: calc(100vw - 16px);
+  max-height: min(70vh, 520px);
+  overflow: hidden;
+  border: 1px solid var(--gl-dropdown-border-color, #bfbfc3);
+  border-radius: 8px;
+  background-color: var(--gl-dropdown-background-color, #fff);
+  box-shadow: 0 4px 12px var(--gl-shadow-color-default, rgba(5, 5, 6, 0.16)),
+    0 0 1px var(--gl-shadow-color-default, rgba(5, 5, 6, 0.16));
+  color: var(--gl-text-color-default, #3a383f);
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+}
+
+.copilot-bell-panel .copilot-bell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--gl-border-color-default, #ececef);
+}
+
+.copilot-bell-panel .copilot-bell-heading {
+  font-weight: 600;
+}
+
+.copilot-bell-panel .copilot-bell-mark-read,
+.copilot-bell-panel .copilot-bell-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gl-text-color-link, #2f5ca0);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.copilot-bell-panel .copilot-bell-mark-read:hover,
+.copilot-bell-panel .copilot-bell-action:hover {
+  text-decoration: underline;
+}
+
+.copilot-bell-panel .copilot-bell-list {
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.copilot-bell-panel .copilot-bell-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.copilot-bell-panel .copilot-bell-link:hover,
+.copilot-bell-panel .copilot-bell-link:focus-visible {
+  background-color: var(--gl-dropdown-option-background-color-unselected-hover, rgba(5, 5, 6, 0.06));
+  color: inherit;
+  text-decoration: none;
+}
+
+.copilot-bell-panel .copilot-bell-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--gl-background-color-strong, #ececef);
+  font-size: 12px;
+  font-weight: 600;
+  object-fit: cover;
+}
+
+.copilot-bell-panel .copilot-bell-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.copilot-bell-panel .copilot-bell-item:not(.is-unread) .copilot-bell-title {
+  color: var(--gl-text-color-subtle, #626168);
+}
+
+.copilot-bell-panel .copilot-bell-item:not(.is-unread) .copilot-bell-title strong {
+  font-weight: 400;
+}
+
+.copilot-bell-panel .copilot-bell-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--gl-text-color-subtle, #626168);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.copilot-bell-panel .copilot-bell-meta {
+  display: flex;
+  min-width: 0;
+  color: var(--gl-text-color-subtle, #626168);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Long titles shorten with an ellipsis, but the time stays visible. */
+.copilot-bell-panel .copilot-bell-meta-reference {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copilot-bell-panel .copilot-bell-meta-time {
+  flex-shrink: 0;
+  white-space: pre;
+}
+
+.copilot-bell-panel .copilot-bell-unread {
+  margin-top: 6px;
+}
+
+.copilot-bell-panel .copilot-bell-empty {
+  margin: 0;
+  padding: 16px;
+  color: var(--gl-text-color-subtle, #626168);
+}
+
+.copilot-bell-panel .copilot-bell-footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--gl-border-color-default, #ececef);
+  color: var(--gl-text-color-subtle, #626168);
+  font-size: 13px;
+}
+
+.copilot-bell-panel .copilot-bell-footer-text {
+  flex: 1 1 auto;
+}

@@ -1,0 +1,9 @@
+{
+  "nodeModulesDir": "none",
+  "imports": {
+    "jsdom": "npm:jsdom@25.0.1"
+  },
+  "tasks": {
+    "test": "deno run --allow-read --allow-env --allow-sys tests/list-test.mjs && deno run --allow-read --allow-env --allow-sys tests/updates-test.mjs && deno run --allow-read --allow-env --allow-sys tests/settings-test.mjs"
+  }
+}
